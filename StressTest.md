@@ -23,6 +23,10 @@ Measuring with JConsole.
 Heap Memory Usage: ~900
 CPU usage: 50-60
 
+[[img/image1.png]]
+
+[[img/image2.png]]
+
 ##        With RemoraJ without chronicle queue
 
 The same test condition except chronicle queue opted out, no files are created or written.
@@ -30,6 +34,11 @@ The same test condition except chronicle queue opted out, no files are created o
 
 Heap Memory Usage: ~900
 CPU usage: 50-55%
+
+
+[[img/image3.png]]
+
+[[img/image4.png]]
 
 ##          Without RemoraJ 
 
@@ -39,6 +48,7 @@ Heap Memory Usage: ~300
 CPU usage: <10%
 
 
+[[img/image5.png]]
 
 #           Conclusions
 
