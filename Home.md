@@ -6,3 +6,6 @@ RemoraJ is a light weight java app profiling agent which uses bytecode instrumen
 
 Look for more information on [readme](https://github.com/Nastel/remoraj/blob/master/README.md)
 
+# Instalation video
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/XLSqubpRAjc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
