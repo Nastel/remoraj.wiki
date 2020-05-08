@@ -16,4 +16,9 @@
 |RemoraControlAdvice        | port                   | integer      | 7366         | Remora Http server port.           |
 |                           | reporterSchedule       | integer      | 300          | Http server start is delayed. This property configures time in seconds when the Remora control Http server should be started.           |
 |                           | heapDumpPath           | String       | [remoraPath]\dumps  | Absolute path there the dump files should be created.             |
+|ApacheHttpClientAdvice     | headerCorrIDName       | String       | REMORA_CORR  | Header correlator name for outgoing request, must comply with JavaxServletAdvice to correlate.             |
+|                           | extractParams      	 | true/false   | true         | Extract request parameters into properties i.e. http://example.com/page?parameter=value&also=another will add PAR_parameter and PAR_also.           |
+|                           | paramPrefix            | String       | PAR_         | Property key prefix for parameter.           |
 |                           |            |        |         |            |
+|                           |            |        |         |            |
+
