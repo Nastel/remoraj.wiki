@@ -8,7 +8,8 @@
 |                              | load                   | true/false   | true         | Loads Advice. This property cannot be changed "on the fly", needs application restart.            |
 |                              | checkCallRepeats       | true/false   | true         | Adds property if the key already exists with _1, if enabled this will check other is not the same value. |
 |                              | sendStackTrace         | true/false   | true         | Collects stackTrace of Advice intercepted methods.|
-|                              | maxStackTraceElements  | integer      | true         | Max StatckTraceElements collected.|
+|                              | maxStackTraceElements  | integer      | 30           | Max StatckTraceElements collected.|
+|                              | callStackLimit		    | integer      | 100          | Max of events tracked under the single activity.|
 |JavaxServletAdvice            | attachCorrelator       | true/false   | true         | Attaches response header with GUUID.            |
 |                              | headerCorrIDName       | String       | REMORA_CORR  | Header name.            |
 |                              | headerPrefix           | String       | HDR_         | Collected properties prefix for headers.            |
