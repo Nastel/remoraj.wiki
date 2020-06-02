@@ -1,4 +1,4 @@
-# Creating outputs
+# Creating Outputs
 
 Extending the class `com.jkoolcloud.remora.core.output.AgentOutput` one can effectively create his own outputs for variuos data storage and/or transfer needs.
 
@@ -9,7 +9,7 @@ If it`s not the behavior you seek you can check `EntryDefinition.isFinished()`.
 
 Method `init()` will be called on initialization, and `shudtdown()` on vm exit.
 
-## Ataching output
+## Attaching Output
 
 Specify Java system property (-d) `remora.output` with fully qualified your output path.
 I.e. `-d remora.output=com.jkoolcloud.remora.core.output.SysOutOutput`
