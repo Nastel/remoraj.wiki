@@ -1,36 +1,36 @@
 # Creating outputs
 
-Extending the class 'com.jkoolcloud.remora.core.output.AgentOutput' one can effectively create his own outputs for variuos data storage and/or transfer needs.
+Extending the class `com.jkoolcloud.remora.core.output.AgentOutput` one can effectively create his own outputs for variuos data storage and/or transfer needs.
 
-There are 'init()', 'send()', 'shudtdown()' methods to implement.
+There are `init()`, `send()`, `shudtdown()` methods to implement.
 
 The method send() on method interception will be executed twice: on method enter, and on method exit.
-If it's not the behavior you seek you can check 'EntryDefinition.isFinished()'.
+If it`s not the behavior you seek you can check `EntryDefinition.isFinished()`.
 
-Method 'init()' will be called on initialization, and 'shudtdown()' on vm exit.
+Method `init()` will be called on initialization, and `shudtdown()` on vm exit.
 
 ## Ataching output
 
-Specify Java system property (-d) 'remora.output' with fully qualified your output path.
-I.e. '-d remora.output=com.jkoolcloud.remora.core.output.SysOutOutput'
+Specify Java system property (-d) `remora.output` with fully qualified your output path.
+I.e. `-d remora.output=com.jkoolcloud.remora.core.output.SysOutOutput`
 
 # Creating Advices
 
-There is prepared maven archetype 'remora-archetype'. You need to install this using maven. Run cmd in archetype folder 'mvn install' first.
+There is prepared maven archetype `remora-archetype`. You need to install this using maven. Run cmd in archetype folder `mvn install` first.
 
-'Remora-archetype' will create template for advice.
+`Remora-archetype` will create template for advice.
 
-Run 'newModule.bat' on source root folder. The wizard will be asking you how the new module should be named. It should be named as 'remora-<name>'. The fallowing question is how the advice class shoud be named, it shoud be named fallowing common Java guidelines starting with capital letter. Suffix 'Advice' will be added.
+Run `newModule.bat` on source root folder. The wizard will be asking you how the new module should be named. It should be named as `remora-<name>`. The fallowing question is how the advice class shoud be named, it shoud be named fallowing common Java guidelines starting with capital letter. Suffix `Advice` will be added.
 
-New module will create source, test and register Advice in 'src\main\resources\META-INF\services\com.jkoolcloud.remora.advices.RemoraAdvice'. You can create multiple advice classes, but you need to add full class name to 'services\com.jkoolcloud.remora.advices.RemoraAdvice' manually.
+New module will create source, test and register Advice in `src\main\resources\META-INF\services\com.jkoolcloud.remora.advices.RemoraAdvice`. You can create multiple advice classes, but you need to add full class name to `services\com.jkoolcloud.remora.advices.RemoraAdvice` manually.
 
-The field 'ADVICE_NAME' determines the advice name. This is how the log file is named, usually it's the same as class simpleName.
+The field `ADVICE_NAME` determines the advice name. This is how the log file is named, usually it`s the same as class simpleName.
 
-The field 'INTERCEPTING_CLASS' is for selecting the class needs for the instrumentation. For more sophisticated class control override 'getTypeMatcher()' method.
+The field `INTERCEPTING_CLASS` is for selecting the class needs for the instrumentation. For more sophisticated class control override `getTypeMatcher()` method.
 
-The field 'INTERCEPTING_METHOD' if for selecting method to be instrumented. For more sophisticated control ovveride method 'methodMatcher()'.
+The field `INTERCEPTING_METHOD` if for selecting method to be instrumented. For more sophisticated control ovveride method `methodMatcher()`.
 
-'''java
+```java
 
 @Advice.OnMethodEnter
 public static void before(@Advice.This Object thiz, //
@@ -51,29 +51,29 @@ startTime = fillDefaultValuesBefore(ed, stackThreadLocal, thiz, method, logging 
 handleAdviceException(t, ADVICE_NAME, logging ? logger : null );
 }
 }
-'''
+```
 
-The instrumented method will be altered including the code of advice's 'before()'.
+The instrumented method will be altered including the code of advice`s `before()`.
 Parameters:
 thiz - pass the reference to the instrumented class objectw
 method- the instrumented method itself
 arguments- arguments passed to original method
-ed- remora created EntryDefinition of the isntrumented method, should be null on 'before', this parameter will pass EntryDefinition to after method.
+ed- remora created EntryDefinition of the isntrumented method, should be null on `before`, this parameter will pass EntryDefinition to after method.
 starttime- start time of instrumented method.
 
-The line 'intercept(MyAdvice.class, thiz, method, arguments)' will apply required filters and 'return()' if filtered.
+The line `intercept(MyAdvice.class, thiz, method, arguments)` will apply required filters and `return()` if filtered.
 
-'ed = getEntryDefinition()' will create(if required) or get the Entity of intercepted method.
-Call to 'fillDefaultValuesBefore()' will fill the EntryDefinition with default values.
+`ed = getEntryDefinition()` will create(if required) or get the Entity of intercepted method.
+Call to `fillDefaultValuesBefore()` will fill the EntryDefinition with default values.
 
 All the interception code shoud be wrapped with:
-'''
+```
 try {
 
 } catch (Throwable t) {
 handleAdviceException();
 }
 
-'''
+```
 
 # Creating Filters
