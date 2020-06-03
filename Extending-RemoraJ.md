@@ -2,6 +2,15 @@
 
 Extending the class `com.jkoolcloud.remora.core.output.AgentOutput` one can effectively create his own outputs for variuos data storage and/or transfer needs.
 
+Filter output interface:
+```java
+package com.jkoolcloud.remora.core.output;
+public interface AgentOutput<T> {
+	void init() throws OutputException;
+	void send(T entry);
+	void shutdown();
+```
+
 There are `init()`, `send()`, `shudtdown()` methods to implement.
 
 The method send() on method interception will be executed twice: on method enter, and on method exit.
@@ -81,7 +90,7 @@ The instrumented method will be altered including the code of advice's `after()`
 	public static void after(@Advice.This Object thiz, //
 			@Advice.Origin Method method, //
 			@Advice.AllArguments Object[] arguments, //
-			// @Advice.Return Object returnValue, // //TODO needs separate Advice capture for void type
+			// @Advice.Return Object returnValue, // 
 			@Advice.Thrown Throwable exception, @Advice.Local("ed") EntryDefinition ed, //
 			@Advice.Local("startTime") long startTime) {
 		boolean doFinally = true;
@@ -121,3 +130,64 @@ Parameters:
 	starttime - start time of instrumented method.
 
 # Creating Filters
+
+Advice filter interface:
+
+```java
+package com.jkoolcloud.remora.filters;
+public interface AdviceFilter {
+	boolean maches(Object thiz, Method method, Object... arguments);
+	Mode getMode();
+}
+```
+
+mode - filter mode INCLUDE/EXCLUDE, exclude will filter out defined interception, include will only pass defined interception.
+The default method intercept() will be called from advice, it check the mode and returns true if the advice needed to process the method interception further.
+
+All public fields marked for `@RemoraConfig.Configurable` will be filled either the configuration or `remora-control` REST request.
+Default values should be provided.
+
+Example implementation:
+
+```java
+public class ClassNameFilter implements AdviceFilter {
+	@RemoraConfig.Configurable
+	public List<String> classNames;
+	@RemoraConfig.Configurable
+	public Mode mode = Mode.EXCLUDE;
+
+	@Override
+	public boolean maches(Object thiz, Method method, Object... arguments) {
+		return classNames.contains(thiz.getClass().getName());
+	}
+
+	@Override
+	public Mode getMode() {
+		return mode;
+	}
+}
+
+```
+
+Example filter can be configured from `remora.properties` i.e.:
+
+```
+filter.ingnoredStreams.type=com.jkoolcloud.remora.filters.ClassNameFilter
+filter.ingnoredStreams.mode=EXCLUDE
+filter.ingnoredStreams.classNames=java.net.SocketInputStream;\
+  java.util.jar.JarVerifier$VerifierStream;
+
+```
+or using `remora-control` REST request:
+
+````
+curl -XPOST -d '{
+                	"class": "com.jkoolcloud.remora.filters.ClassNameFilter",
+                	"name": "test",
+                	"classNames": "com.test;com.test2",
+                	"mode": "EXCLUDE"
+                }' 'http://localhost:7366/filters'
+
+```
+
+
