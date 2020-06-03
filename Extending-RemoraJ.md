@@ -176,7 +176,7 @@ filter.ingnoredStreams.classNames=java.net.SocketInputStream;\
 ```
 or using `remora-control` REST request:
 
-````sh
+```sh
 curl -XPOST -d '{
                 "class": "com.jkoolcloud.remora.filters.ClassNameFilter",
                 "name": "test",
