@@ -40,34 +40,34 @@ The field `INTERCEPTING_CLASS` is for selecting the class needs for the instrume
 The field `INTERCEPTING_METHOD` if for selecting method to be instrumented. For more sophisticated control ovveride method `methodMatcher()`.
 
 ```java
-	@Advice.OnMethodEnter
-	public static void before(@Advice.This Object thiz, //
-			@Advice.AllArguments Object[] arguments, //
-			@Advice.Origin Method method, //
-			@Advice.Local("ed") EntryDefinition ed, //
-			@Advice.Local("startTime") long startTime) {
-		try {
-            if (!intercept(MyAdvice.class, thiz, method, arguments)) {
-                return;
-            }
-			ed = getEntryDefinition(ed, MyAdvice.class, logging ? logger : null);;
-			if (logging) {
-				logger.info("Entering: {} {}",MyAdvice.class.getName(), "before"));
-			}
-			startTime = fillDefaultValuesBefore(ed, stackThreadLocal, thiz, method, logging ? logger : null);
-		} catch (Throwable t) {
-			handleAdviceException(t, ADVICE_NAME, logging ? logger : null  );
+@Advice.OnMethodEnter
+public static void before(@Advice.This Object thiz, //
+	@Advice.AllArguments Object[] arguments, //
+	@Advice.Origin Method method, //
+	@Advice.Local("ed") EntryDefinition ed, //
+	@Advice.Local("startTime") long startTime) {
+	try {
+		if (!intercept(MyAdvice.class, thiz, method, arguments)) {
+			return;
 		}
+		ed = getEntryDefinition(ed, MyAdvice.class, logging ? logger : null);;
+		if (logging) {
+			logger.info("Entering: {} {}",MyAdvice.class.getName(), "before"));
+		}
+		startTime = fillDefaultValuesBefore(ed, stackThreadLocal, thiz, method, logging ? logger : null);
+	} catch (Throwable t) {
+		handleAdviceException(t, ADVICE_NAME, logging ? logger : null  );
 	}
+}
 ```
 
 The instrumented method will be altered including the code of advice's `before()` before original method code.
 Parameters:
-	thiz - pass the reference to the instrumented class object
-	method - the instrumented method itself
-	arguments - arguments passed to original method
-	ed - remora created EntryDefinition of the isntrumented method, should be null on `before`, this parameter will pass EntryDefinition to after method.
-	starttime - start time of instrumented method.
+	`thiz` - pass the reference to the instrumented class object
+	`method` - the instrumented method itself
+	`arguments` - arguments passed to original method
+	`ed` - remora created `EntryDefinition` of the instrumented method, should be null on `before`, this parameter will pass `EntryDefinition` to after method.
+	`starttime` - start time of instrumented method.
 
 The line `intercept(MyAdvice.class, thiz, method, arguments)` will apply required filters and `return()` if filtered.
 
@@ -86,48 +86,46 @@ try {
 
 The instrumented method will be altered including the code of advice's `after()` after original method code.
 ```java
-	@Advice.OnMethodExit(onThrowable = Throwable.class)
-	public static void after(@Advice.This Object thiz, //
-			@Advice.Origin Method method, //
-			@Advice.AllArguments Object[] arguments, //
-			// @Advice.Return Object returnValue, // 
-			@Advice.Thrown Throwable exception, @Advice.Local("ed") EntryDefinition ed, //
-			@Advice.Local("startTime") long startTime) {
-		boolean doFinally = true;
-		try {
-		    if (!intercept(${adviceClassName}Advice.class, thiz, method, arguments)) {
-             return;
-            }
-			if (ed == null) { // ed expected to be null if not created by entry, that's for duplicates
-				if (logging) {
-					logger.info("EntryDefinition not exist, entry might be filtered out as duplicate or ran on test");
-				}
-				doFinally = false;
-				return;
-			}
-			if (logging) {
-				logger.info("Exiting: {} {}",${adviceClassName}Advice.class.getName(), "after"));
-			}
-			fillDefaultValuesAfter(ed, startTime, exception, logging ? logger : null );
-		} catch (Throwable t) {
-			handleAdviceException(t, ADVICE_NAME, logging ? logger : null  );
-		} finally {
-			if (doFinally) {
-				doFinally(logging ? logger : null, obj.getClass());
-			}
+@Advice.OnMethodExit(onThrowable = Throwable.class)
+public static void after(@Advice.This Object thiz, //
+		@Advice.Origin Method method, //
+		@Advice.AllArguments Object[] arguments, //
+		// @Advice.Return Object returnValue, // 
+		@Advice.Thrown Throwable exception, @Advice.Local("ed") EntryDefinition ed, //
+		@Advice.Local("startTime") long startTime) {
+	boolean doFinally = true;
+	try {
+		if (!intercept(${adviceClassName}Advice.class, thiz, method, arguments)) {
+			return;
 		}
-
+		if (ed == null) { // ed expected to be null if not created by entry, that's for duplicates
+			if (logging) {
+				logger.info("EntryDefinition not exist, entry might be filtered out as duplicate or ran on test");
+			}
+			doFinally = false;
+			return;
+		}
+		if (logging) {
+			logger.info("Exiting: {} {}",${adviceClassName}Advice.class.getName(), "after"));
+		}
+		fillDefaultValuesAfter(ed, startTime, exception, logging ? logger : null );
+	} catch (Throwable t) {
+		handleAdviceException(t, ADVICE_NAME, logging ? logger : null  );
+	} finally {
+		if (doFinally) {
+			doFinally(logging ? logger : null, obj.getClass());
+		}
 	}
+}
 ```
-
 Parameters:
-	thiz - pass the reference to the instrumented class object
-	method - the instrumented method itself
-	arguments - arguments passed to original method
-	return value - value returned by method, should't be used if any of methods intercepted return void
-	exception - exception thrown by method
-	ed - remora created EntryDefinition of the isntrumented method, should be null on `before`, this parameter will pass EntryDefinition to after method.
-	starttime - start time of instrumented method.
+	`thiz` - pass the reference to the instrumented class object
+	`method` - the instrumented method itself
+	`arguments` - arguments passed to original method
+	`return value` - value returned by method, should't be used if any of methods intercepted return void
+	`exception` - exception thrown by method
+	`ed` - remora created EntryDefinition of the instrumented method, should be null on `before`, this parameter will pass `EntryDefinition` to after method.
+	`starttime` - start time of instrumented method.
 
 # Creating Filters
 
@@ -141,11 +139,9 @@ public interface AdviceFilter {
 }
 ```
 
-mode - filter mode INCLUDE/EXCLUDE, exclude will filter out defined interception, include will only pass defined interception.
-The default method intercept() will be called from advice, it check the mode and returns true if the advice needed to process the method interception further.
+`mode` - filter mode `INCLUDE/EXCLUDE`, exclude will filter out defined interception, include will only pass defined interception. The default method `intercept()` will be called from advice, it check the mode and returns true if the advice needed to process the method interception further.
 
-All public fields marked for `@RemoraConfig.Configurable` will be filled either the configuration or `remora-control` REST request.
-Default values should be provided.
+All public fields marked for `@RemoraConfig.Configurable` will be filled either the configuration or `remora-control` REST request. Default values should be provided.
 
 Example implementation:
 
@@ -180,14 +176,12 @@ filter.ingnoredStreams.classNames=java.net.SocketInputStream;\
 ```
 or using `remora-control` REST request:
 
-````
+````sh
 curl -XPOST -d '{
-                	"class": "com.jkoolcloud.remora.filters.ClassNameFilter",
-                	"name": "test",
-                	"classNames": "com.test;com.test2",
-                	"mode": "EXCLUDE"
+                "class": "com.jkoolcloud.remora.filters.ClassNameFilter",
+                "name": "test",
+                "classNames": "com.test;com.test2",
+                "mode": "EXCLUDE"
                 }' 'http://localhost:7366/filters'
-
 ```
-
 
