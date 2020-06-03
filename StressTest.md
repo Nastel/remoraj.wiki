@@ -6,7 +6,7 @@ With testHarnesses built 2020-02-28:
 
 |                        |  Threads | Schedulle (every ..) |Target   |
 |------------------------|----------|----------------------|---------|
-|ApacheHttpClientHarness |50        |50ms                  |Same Jboos|
+|ApacheHttpClientHarness |50        |50ms                  |Same jBoss|
 |SQLHarness              |50        |50ms                  |SQL server running the same machine|
 |MQReceiveHarness        |50        |50ms                  |MQ running on VirtualBox, same queue as send|
 |MQSendHarness           |50        |50ms                  |MQ running on VirtualBox, same queue as receive|
