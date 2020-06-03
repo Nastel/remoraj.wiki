@@ -10,7 +10,7 @@ With testHarnesses built 2020-02-28:
 |SQLHarness              |50        |50ms                  |SQL server running the same machine|
 |MQReceiveHarness        |50        |50ms                  |MQ running on VirtualBox, same queue as send|
 |MQSendHarness           |50        |50ms                  |MQ running on VirtualBox, same queue as receive|
-|WebsocketSendHarness    |50        |50ms                  |Same Jboos, testHarnness endpoint|
+|WebsocketSendHarness    |50        |50ms                  |Same jBoss, testHarnness endpoint|
 |KafkaConsumerHarness    |50        |50ms                  |Kafka running on the same machine|
 |KafkaProducerHarness    |50        |50ms                  |Kafka running on the same machine|
 
