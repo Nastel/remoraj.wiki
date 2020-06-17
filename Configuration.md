@@ -10,6 +10,7 @@
 |                              | sendStackTrace         | true/false   | true         | Collects stackTrace of Advice intercepted methods.|
 |                              | maxStackTraceElements  | integer      | 30           | Max StatckTraceElements collected.|
 |                              | callStackLimit		    | integer      | 100          | Max of events tracked under the single activity.|
+|                              | excludeProperties	    | List         | none         | Exclude collected properties for advice.|
 |JavaxServletAdvice            | attachCorrelator       | true/false   | true         | Attaches response header with GUUID.            |
 |                              | headerCorrIDName       | String       | REMORA_CORR  | Header name.            |
 |                              | headerPrefix           | String       | HDR_         | Collected properties prefix for headers.            |
