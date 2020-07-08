@@ -7,7 +7,7 @@ By default remoraJ HTTP service uses port 7366 and will switch to next available
 
 # Postman compatability
 
-Sample queries for Postman you can download  [here[resources\Remora.postman_collection.json]]
+Sample queries for Postman you can download [here](resources/Remora.postman_collection.json)
 
 ## Get Capabilities Request
 
