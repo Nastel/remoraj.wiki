@@ -1,0 +1,204 @@
+{
+	"variables": [],
+	"info": {
+		"name": "Remora",
+		"_postman_id": "07857331-924b-021d-7e41-08b265063ea0",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "BankPayment",
+			"request": {
+				"url": "",
+				"method": "GET",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "BankPayment",
+			"request": {
+				"url": {
+					"raw": "http://localhost:8080/Bank-1.0-SNAPSHOT/rest/payment/do?amount=17,47",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"Bank-1.0-SNAPSHOT",
+						"rest",
+						"payment",
+						"do"
+					],
+					"query": [
+						{
+							"key": "amount",
+							"value": "17,47",
+							"equals": true,
+							"description": ""
+						}
+					],
+					"variable": []
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "CardNr",
+						"value": "2222 2222 2222 2222",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "Ammmount"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Change advice property",
+			"request": {
+				"url": "localhost:7366/change",
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"advice\": \"JavaxServletAdvice\",\r\n\t\"property\": \"sendStackTrace\",\r\n\t\"value\": \"true\"\r\n}\r\n"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Get advices",
+			"request": {
+				"url": "localhost:7366/",
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Advice stats: JavaXServlet",
+			"request": {
+				"url": "localhost:7366/stats/JavaxServletAdvice",
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Queue stats",
+			"request": {
+				"url": "localhost:7366/queueStats",
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Filters: query",
+			"request": {
+				"url": "localhost:7366/filters",
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Filters: NEW",
+			"request": {
+				"url": "localhost:7366/filters",
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"class\": \"com.jkoolcloud.remora.filters.ClassNameFilter\",\r\n\t\"name\": \"test\",\r\n\t\"regex\": \"false\",\r\n\t\"classNames\": \"test;test2\",\r\n\t\"mode\": \"INCLUDE\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Change advice property: apply filter",
+			"request": {
+				"url": "localhost:7366/change",
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"advice\": \"JavaxServletAdvice\",\r\n\t\"property\": \"filters\",\r\n\t\"value\": \"test\"\r\n}\r\n"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Streams query",
+			"request": {
+				"url": "localhost:7366/streams",
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Advice stats: reset JavaXServletAdvice",
+			"request": {
+				"url": "localhost:7366/stats/JavaxServletAdvice",
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Filters: add",
+			"request": {
+				"url": "localhost:7366/change",
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"advice\": \"JavaxServletAdvice\",\r\n\t\"property\": \"logging\",\r\n\t\"value\": \"true\"\r\n}\r\n"
+				},
+				"description": ""
+			},
+			"response": []
+		}
+	]
+}
