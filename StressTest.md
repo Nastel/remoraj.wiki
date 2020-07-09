@@ -1,7 +1,7 @@
 # RemoraJ stress test report
 
 running Jboss 7.2 
-Remora 0.1.4-SNAPSHOT built 2020-02-28
+Remora 0.1.4-SNAPSHOT built 2020-02-28 and RemoraJ 0.1.9 built 2020-07-09
 With testHarnesses built 2020-02-28:
 
 |                        |  Threads | Schedulle (every ..) |Target   |
@@ -18,7 +18,7 @@ Measuring with JConsole.
 
 #       Results:
 
-##        With RemoraJ 
+##        With RemoraJ 0.1.4-SNAPSHOT
 
 Heap Memory Usage: ~900
 CPU usage: 50-60
@@ -26,6 +26,15 @@ CPU usage: 50-60
 [[img/image1.png]]
 
 [[img/image2.png]]
+
+##        With RemoraJ 0.1.9
+
+Heap Memory Usage: ~450
+CPU usage: <10%
+
+[[img/image1.1.9.png]]
+
+[[img/image2.1.9.png]]
 
 ##        With RemoraJ without chronicle queue
 
