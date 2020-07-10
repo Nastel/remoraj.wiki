@@ -1,6 +1,6 @@
-# RemoraJ stress test report
+# RemoraJ Stress Test Report
 
-running Jboss 7.2 
+running jBoss 7.2 
 Remora 0.1.4-SNAPSHOT built 2020-02-28 and RemoraJ 0.1.9 built 2020-07-09
 With testHarnesses built 2020-02-28:
 
@@ -61,7 +61,7 @@ CPU usage: <10%
 
 #           Conclusions
 
-For test scenario where ~350 thread are running invoking variuos instrumented remote services (HTTP, JMS send and receive) scenario RemoraJ causes overhead as expected. This might be caused by GC as Jboss was running with „JAVA_OPTS=-Xms1G -Xmx1G -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m“. Further investigation needed.
+For test scenario where ~350 thread are running invoking various instrumented remote services (HTTP, JMS send and receive) scenario RemoraJ causes overhead as expected. This might be caused by GC as jBoss was running with „JAVA_OPTS=-Xms1G -Xmx1G -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m“. Further investigation needed.
 
 
 
