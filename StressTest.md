@@ -61,7 +61,7 @@ CPU usage: <10%
 
 #           Conclusions
 
-For test scenario where ~350 thread are running invoking variuos instrumented remote services (HTTP, JMS send and receive)  scenario RemoraJ causes much overhead. This might be caused by GC as Jboss was running with „JAVA_OPTS=-Xms1G -Xmx1G -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m“. Futher investigation needed.
+For test scenario where ~350 thread are running invoking variuos instrumented remote services (HTTP, JMS send and receive) scenario RemoraJ causes overhead as expected. This might be caused by GC as Jboss was running with „JAVA_OPTS=-Xms1G -Xmx1G -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m“. Further investigation needed.
 
 
 
