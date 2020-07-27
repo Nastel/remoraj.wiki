@@ -11,6 +11,7 @@
 |                              | maxStackTraceElements  | integer      | 30           | Max StatckTraceElements collected.|
 |                              | callStackLimit		    | integer      | 100          | Max of events tracked under the single activity.|
 |                              | excludeProperties	    | List         | none         | Exclude collected properties for advice.|
+|                              | doNotCorrelate		    | true/false   | false        | If enabled it does not create call stack on entry. Usable in complicated systems, there correlation cannot be started on particular event, i.e. socket open on application server.   |
 |JavaxServletAdvice            | attachCorrelator       | true/false   | true         | Attaches response header with GUUID.            |
 |                              | headerCorrIDName       | String       | REMORA_CORR  | Header name.            |
 |                              | headerPrefix           | String       | HDR_         | Collected properties prefix for headers.            |
