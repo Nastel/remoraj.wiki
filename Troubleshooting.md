@@ -37,9 +37,8 @@ Other options might be relevant to JBoss and environment versions. The whole add
 ```
 @setlocal
 set JAVA_HOME=c:\java\jdk11\
-set "JAVA_OPTS=%JAVA_OPTS% -agentlib:jdwp=transport=dt_socket,address=500,server=y,suspend=n"
 
-set "JAVA_OPTS=%JAVA_OPTS% -javaagent:c:\workspace\build\remora\remora-0.2.0-SNAPSHOT\remora.jar"
+set "JAVA_OPTS=%JAVA_OPTS% -javaagent:c:\remora\remora-0.2.0-SNAPSHOT\remora.jar"
 
 set "JAVA_OPTS=%JAVA_OPTS% -Djboss.modules.system.pkgs=org.jboss.logmanager"
 
